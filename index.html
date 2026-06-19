@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>K-Food AI Analyzer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Header -->
+  <header class="header">
+    <div class="header-inner">
+      <div class="logo">
+        <span class="logo-icon">🥢</span>
+        <span class="logo-text">K-Food AI</span>
+      </div>
+      <button class="api-btn" id="apiSettingsBtn">API 설정</button>
+    </div>
+  </header>
+
+  <!-- API Key Modal -->
+  <div class="modal-overlay" id="apiModal">
+    <div class="modal">
+      <h2 class="modal-title">OpenAI API 키 설정</h2>
+      <p class="modal-desc">GPT Vision 분석을 위해 API 키를 입력하세요.<br>키는 브라우저 로컬에만 저장됩니다.</p>
+      <input type="password" id="apiKeyInput" class="modal-input" placeholder="sk-..." />
+      <div class="modal-actions">
+        <button class="btn-secondary" id="apiModalCancel">취소</button>
+        <button class="btn-primary" id="apiModalSave">저장</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Analysis Modal -->
+  <div class="modal-overlay" id="analysisModal">
+    <div class="modal modal-result">
+      <button class="modal-close" id="analysisModalClose">✕</button>
+      <div id="analysisContent"></div>
+    </div>
+  </div>
+
+  <!-- Main -->
+  <main class="main">
+    <!-- Upload Section -->
+    <section class="upload-section">
+      <div class="upload-card" id="uploadCard">
+        <div class="upload-area" id="uploadArea">
+          <div class="upload-icon">📸</div>
+          <p class="upload-title">음식 사진을 올려주세요</p>
+          <p class="upload-sub">드래그 앤 드롭 또는 클릭</p>
+          <div class="upload-actions">
+            <label class="btn-upload" for="fileInput">
+              <span>📁</span> 사진 업로드
+            </label>
+            <label class="btn-upload btn-camera" for="cameraInput">
+              <span>📷</span> 촬영하기
+            </label>
+          </div>
+          <input type="file" id="fileInput" accept="image/*" hidden />
+          <input type="file" id="cameraInput" accept="image/*" capture="environment" hidden />
+        </div>
+        <div class="preview-area hidden" id="previewArea">
+          <img id="previewImg" src="" alt="미리보기" />
+          <div class="preview-actions">
+            <button class="btn-secondary" id="retakeBtn">다시 선택</button>
+            <button class="btn-primary" id="analyzeBtn">AI 분석하기</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Today Summary -->
+      <div class="today-summary">
+        <div class="summary-card">
+          <span class="summary-label">오늘 칼로리</span>
+          <span class="summary-value" id="todayCalories">0</span>
+          <span class="summary-unit">kcal</span>
+        </div>
+        <div class="summary-card">
+          <span class="summary-label">오늘 식사</span>
+          <span class="summary-value" id="todayMeals">0</span>
+          <span class="summary-unit">회</span>
+        </div>
+        <div class="summary-card">
+          <span class="summary-label">평균 건강점수</span>
+          <span class="summary-value" id="avgScore">-</span>
+          <span class="summary-unit">점</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Meal Type Filter -->
+    <section class="filter-section">
+      <div class="filter-tabs">
+        <button class="filter-tab active" data-filter="all">전체</button>
+        <button class="filter-tab" data-filter="breakfast">아침</button>
+        <button class="filter-tab" data-filter="lunch">점심</button>
+        <button class="filter-tab" data-filter="dinner">저녁</button>
+        <button class="filter-tab" data-filter="snack">간식</button>
+      </div>
+    </section>
+
+    <!-- Feed -->
+    <section class="feed-section">
+      <div class="feed-header">
+        <h2 class="feed-title">식단 기록</h2>
+        <button class="clear-btn" id="clearBtn">기록 초기화</button>
+      </div>
+      <div class="feed-grid" id="feedGrid">
+        <div class="empty-state" id="emptyState">
+          <p>🍽️</p>
+          <p>아직 식단 기록이 없어요</p>
+          <p>음식 사진을 분석해보세요!</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Loading Overlay -->
+  <div class="loading-overlay hidden" id="loadingOverlay">
+    <div class="loading-box">
+      <div class="spinner"></div>
+      <p class="loading-text">GPT Vision이 분석 중...</p>
+      <p class="loading-sub">K-Food를 인식하고 있어요</p>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
